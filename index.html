@@ -5,9 +5,9 @@
 <title>🪑 كرسي الاعتراف</title><link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <style>
 body{font-family:sans-serif;background:linear-gradient(180deg,#2b1035,#12071a);min-height:100vh;color:#fff;text-align:center;padding:20px}
-button{display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;border:0;border-radius:14px;background:#4a2560;box-shadow:0 4px 14px #0008;color:#fff}
+button{transition:.15s;display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;border:0;border-radius:14px;background:#4a2560;box-shadow:0 4px 14px #0008;color:#fff}
 input{width:90%;padding:16px;font-size:20px;border-radius:14px;border:0;text-align:center}
-</style></head>
+button:active{transform:scale(.97);background:#ffd166;color:#000}</style></head>
 <body>
 <h1>🪑 كرسي الاعتراف</h1><div style="background:#00000055;border-radius:99px;height:10px"><div id="bar" style="background:#ffd166;height:10px;border-radius:99px;width:5%;transition:.3s"></div></div><p id="prog" style="color:#e8b4ff"></p><h2 id="q"></h2><div id="opts"></div>
 <script>
@@ -45,7 +45,7 @@ function show(){bar.style.width=(i/qs.length*100)+'%';prog.textContent=i<qs.leng
  q.textContent=qs[i][0]; opts.innerHTML='';
  qs[i][1].forEach((o,j)=>{
   let b=document.createElement('button'); b.textContent=o;
-  b.onclick=()=>{score[qs[i][2][j]]++; i++; function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} show();};
+  b.onclick=()=>{navigator.vibrate&&navigator.vibrate(30);score[qs[i][2][j]]++; i++; function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} show();};
   opts.appendChild(b);
  });
 }
