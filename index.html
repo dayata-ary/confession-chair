@@ -11,25 +11,25 @@ button:active{transform:scale(.97);background:#ffd166;color:#000}</style></head>
 <body>
 <h1>🪑 كرسي الاعتراف</h1><div style="background:#00000055;border-radius:99px;height:10px"><div id="bar" style="background:#ffd166;height:10px;border-radius:99px;width:5%;transition:.3s"></div></div><p id="prog" style="color:#e8b4ff"></p><h2 id="q"></h2><div id="opts"></div>
 <script>
-let score={وفي:0,مجروح:0,كتوم:0}, i=0;
+let score={وفي:0,مجروح:0,كتوم:0,بارد:0}, i=0;
 let qs=[
  ['أول مرة حبيت متين؟',['في الأساس، حب بريء','في الثانوي، ووجعني','في الجامعة، حب جد'],['كتوم','مجروح','وفي']],
- ['حصل أخدت شاكوش؟',['أيوه، ولسه فاكرو','أيوه، وضحكت ومشيت','لا، أنا البدي الشاكوش'],['مجروح','وفي','كتوم']],
+ ['حصل أخدت شاكوش؟',['أيوه، ولسه فاكرو','أيوه، وضحكت ومشيت','لا، أنا البدي الشاكوش'],['مجروح','وفي','بارد']],
  ['حصل حبيت من طرف واحد؟',['أيوه، سنين وساكت','أيوه، وقلت وارتحت','لا، حبي دايماً متبادل'],['كتوم','وفي','مجروح']],
- ['حصل شلبو منك حبيبك؟',['أيوه، ودي ما بتتنسي','حاولوا وما قدروا','لا، البيمشي بيخسرني'],['مجروح','وفي','كتوم']],
+ ['حصل شلبو منك حبيبك؟',['أيوه، ودي ما بتتنسي','حاولوا وما قدروا','لا، البيمشي بيخسرني'],['مجروح','وفي','بارد']],
  ['أطول علاقة استمرت كم؟',['سنين، ولسه في قلبي','شهور وانتهت بوجع','ما كملت، بخاف أتعلق'],['وفي','مجروح','كتوم']],
  ['اتزوجت الزول الحبيتو؟',['أيوه، أحلى قرار','لا، الظروف فرقتنا','لسه منتظر وما فقدت الأمل'],['وفي','مجروح','كتوم']],
- ['انت منبرش؟',['منبرش شديد وبعترف','كنت، وهسي عقلت','أبداً، قلبي تقيل'],['وفي','مجروح','كتوم']]
+ ['انت منبرش؟',['منبرش شديد وبعترف','كنت، وهسي عقلت','أبداً، قلبي تقيل'],['وفي','مجروح','بارد']]
 ,
- ['بتغير على حبيبك؟',['أيوه، غيرتي نار','بغير بس ما ببين','لا، واثق في نفسي'],['وفي','كتوم','مجروح']],
+ ['بتغير على حبيبك؟',['أيوه، غيرتي نار','بغير بس ما ببين','لا، واثق في نفسي'],['وفي','كتوم','بارد']],
  ['لو رجع بيك الزمن؟',['برجع لنفس الزول','ببعد من أول وجعة','بقول الكلام السكت عنو'],['وفي','مجروح','كتوم']],
  ['بتسامح الخانك؟',['لا، الخيانة ما بتتنسي','بسامح بس ما برجع','بسامح عشان قلبي يرتاح'],['مجروح','كتوم','وفي']]
 ,
- ['حصل بكيت عشان زول؟',['أيوه، وبكيت جد','دمعتي نزلت وسكت','لا، بكاي جواي'],['مجروح','كتوم','وفي']],
+ ['حصل بكيت عشان زول؟',['أيوه، وبكيت جد','دمعتي نزلت وسكت','لا، بكاي جواي'],['مجروح','كتوم','بارد']],
  ['بتعترف بحبك أول؟',['أيوه، ما بخاف','بلمّح وبستنى','لا، بخليهو في قلبي'],['وفي','كتوم','مجروح']],
  ['أكتر حاجة بتوجعك؟',['الخيانة','الفراق بدون سبب','إنو الزول يتغير'],['مجروح','وفي','كتوم']],
- ['حصل راقبت حساب حبيبك القديم؟',['أيوه، كل يوم تقريباً','مرة مرة بس','لا، قفلت الباب ده'],['وفي','كتوم','مجروح']],
- ['لو قال ليك نرجع؟',['برجع بدون تفكير','بفكر وبخاف أتوجع تاني','لا، الانكسر ما بيتصلح'],['وفي','كتوم','مجروح']],
+ ['حصل راقبت حساب حبيبك القديم؟',['أيوه، كل يوم تقريباً','مرة مرة بس','لا، قفلت الباب ده'],['وفي','كتوم','بارد']],
+ ['لو قال ليك نرجع؟',['برجع بدون تفكير','بفكر وبخاف أتوجع تاني','لا، الانكسر ما بيتصلح'],['وفي','كتوم','بارد']],
  ['بتحب بالعقل ولا القلب؟',['بالقلب، وبندم بعدين','بالعقل، قلبي تعب','الاتنين بيتصارعوا فيني'],['وفي','مجروح','كتوم']],
  ['حصل كذبت عشان تحافظ على علاقة؟',['أيوه، كذبة بيضاء','لا، الصراحة أهم','كذبت وندمت'],['وفي','كتوم','مجروح']],
  ['أصعب كلمة قلتها؟',['مع السلامة','أنا بحبك','سامحتك'],['مجروح','كتوم','وفي']],
@@ -51,17 +51,17 @@ function show(){bar.style.width=(i/qs.length*100)+'%';prog.textContent=i<qs.leng
  q.textContent=qs[i][0]; opts.innerHTML='';
  qs[i][1].forEach((o,j)=>{
   let b=document.createElement('button'); b.textContent=o;
-  b.onclick=()=>{navigator.vibrate&&navigator.vibrate(30);score[qs[i][2][j]]++; i++; function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} show();};
+  b.onclick=()=>{navigator.vibrate&&navigator.vibrate(30);score[qs[i][2][j]]++; i++; function shareResult(){let t='أنا '+player+'، طلعت الـ'+window.lastR+' في كرسي الاعتراف 🪑😂\nانت حتطلع شنو؟ جاوب بصراحة ولا حتتكشف 😏\n'+location.href;window.open('https://wa.me/?text='+encodeURIComponent(t))} show();};
   opts.appendChild(b);
  });
 }
 function result(){
  let name=document.getElementById('nm').value||'زول ساكت عنو';
  let r=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
- let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك'};
- let plays=(+localStorage.getItem('plays')||0)+1;localStorage.setItem('plays',plays);let prev=localStorage.getItem('lastResult');localStorage.setItem('lastResult',r);document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><h2>🏆 لقبك: '+({وفي:'أبو الوفاء، ما بتتبدل',مجروح:'قلب مجروح لكن لسه واقف',كتوم:'الصامت الخطير'}[r])+'</h2><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><p>دي لعبتك رقم '+plays+(prev?' | المرة الفاتت كنت الـ'+prev:'')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="copyRes()">📋 انسخ النتيجة</button><button onclick="location.reload()">العب تاني</button>';confetti();
+ let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك',بارد:'قلبك قفل من زمان، وما أي زول بيقدر يفتحو'};
+ let plays=(+localStorage.getItem('plays')||0)+1;localStorage.setItem('plays',plays);let prev=localStorage.getItem('lastResult');localStorage.setItem('lastResult',r);window.lastR=r;document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><h2>🏆 لقبك: '+({وفي:'أبو الوفاء، ما بتتبدل',مجروح:'قلب مجروح لكن لسه واقف',كتوم:'الصامت الخطير',بارد:'التلاجة، ما بتتحرك ساي'}[r])+'</h2><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><p>دي لعبتك رقم '+plays+(prev?' | المرة الفاتت كنت الـ'+prev:'')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="copyRes()">📋 انسخ النتيجة</button><button onclick="location.reload()">العب تاني</button>';confetti();
 }
-function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} let player='يا زول';bar.parentElement.style.display='none';prog.style.display='none';q.textContent='جاوب بصراحة... ولا حتتكشف 😏';opts.innerHTML='<input id=n placeholder="اسمك منو؟" style="width:100%;padding:14px;font-size:18px;border-radius:12px;border:0;text-align:center;box-sizing:border-box"><button onclick="start()">ابدأ الاعتراف 🔥</button>';document.getElementById('n').value=localStorage.getItem('player')||'';function start(){player=document.getElementById('n').value||'يا زول';localStorage.setItem('player',player);bar.parentElement.style.display='block';prog.style.display='block';qs.sort(()=>Math.random()-.5);show()}
+function shareResult(){let t='أنا '+player+'، طلعت الـ'+window.lastR+' في كرسي الاعتراف 🪑😂\nانت حتطلع شنو؟ جاوب بصراحة ولا حتتكشف 😏\n'+location.href;window.open('https://wa.me/?text='+encodeURIComponent(t))} let player='يا زول';bar.parentElement.style.display='none';prog.style.display='none';q.textContent='جاوب بصراحة... ولا حتتكشف 😏';opts.innerHTML='<input id=n placeholder="اسمك منو؟" style="width:100%;padding:14px;font-size:18px;border-radius:12px;border:0;text-align:center;box-sizing:border-box"><button onclick="start()">ابدأ الاعتراف 🔥</button>';document.getElementById('n').value=localStorage.getItem('player')||'';function start(){player=document.getElementById('n').value||'يا زول';localStorage.setItem('player',player);bar.parentElement.style.display='block';prog.style.display='block';qs.sort(()=>Math.random()-.5);show()}
 function copyRes(){navigator.clipboard.writeText(document.body.innerText+'\n🪑 كرسي الاعتراف');alert('اتنسخت! الصقها في واتساب')}
 function confetti(){for(let k=0;k<40;k++){let e=document.createElement('div');e.innerText=['🎉','❤️','🪑','✨'][k%4];e.style.cssText='position:fixed;top:-40px;font-size:28px;left:'+Math.random()*100+'vw;transition:3s';document.body.appendChild(e);setTimeout(()=>e.style.top='110vh',50)}}
 </script></body></html>
