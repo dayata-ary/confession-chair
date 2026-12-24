@@ -67,9 +67,9 @@ function confetti(){for(let k=0;k<40;k++){let e=document.createElement('div');e.
 </script>
 <div id="visits" style="text-align:center;opacity:.7;margin:20px"></div>
 <script>
-fetch('https://api.counterapi.dev/v1/dayata-ary-confession-chair/visits/up')
+fetch('https://countapi.mileshilliard.com/api/v1/hit/dayata_confession_chair_visits')
 .then(r=>r.json())
-.then(d=>document.getElementById('visits').textContent='عدد الزيارات: '+d.count)
+.then(d=>document.getElementById('visits').textContent='عدد الزيارات: '+d.value)
 .catch(()=>{});
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
