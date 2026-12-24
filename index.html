@@ -35,6 +35,12 @@ let qs=[
  ['أصعب كلمة قلتها؟',['مع السلامة','أنا بحبك','سامحتك'],['مجروح','كتوم','وفي']],
  ['لسه محتفظ بهدية من حبيب قديم؟',['أيوه، ما بقدر أرميها','رميتها يوم الفراق','محتفظ بيها ومخبيها'],['وفي','مجروح','كتوم']],
  ['بتؤمن بالحب من أول نظرة؟',['أيوه، حصلت معاي','لا، الحب بيتبني','بؤمن بس بخاف منو'],['وفي','كتوم','مجروح']]
+,
+['حصل نمت وانت بتفكر في زول؟',['أيوه، كل ليلة','مرات لما أشتاق','لا، بنوم مرتاح'],['وفي','مجروح','كتوم']],
+['بترد على الرسايل بسرعة؟',['طوالي، ما بقدر أستنى','بتقل شوية وبرد','بشوفها وبرد بعد ساعات'],['وفي','كتوم','مجروح']],
+['حصل عملت بلوك وندمت؟',['أيوه، وفكيتو في نفس اليوم','عملتو ولسه ثابت','لا، ما بحب البلوك'],['مجروح','كتوم','وفي']],
+['لو شفت حبيبك القديم صدفة؟',['قلبي بيدق وبسلم','بتظاهر ما شفتو','بمشي وبوجعني قلبي'],['وفي','كتوم','مجروح']],
+['أكتر وقت بتشتاق فيهو؟',['بالليل لما الدنيا تهدأ','لما أسمع أغنية معينة','ما بشتاق، بقفل قلبي'],['وفي','مجروح','كتوم']]
 ];
 function show(){bar.style.width=(i/qs.length*100)+'%';prog.textContent=i<qs.length?'السؤال '+(i+1)+' من '+qs.length:'آخر اعتراف';
  if(i==qs.length){
@@ -53,7 +59,7 @@ function result(){
  let name=document.getElementById('nm').value||'زول ساكت عنو';
  let r=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
  let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك'};
- document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="copyRes()">📋 انسخ النتيجة</button><button onclick="location.reload()">العب تاني</button>';confetti();
+ document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><h2>🏆 لقبك: '+({وفي:'أبو الوفاء، ما بتتبدل',مجروح:'قلب مجروح لكن لسه واقف',كتوم:'الصامت الخطير'}[r])+'</h2><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="copyRes()">📋 انسخ النتيجة</button><button onclick="location.reload()">العب تاني</button>';confetti();
 }
 function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} let player='يا زول';bar.parentElement.style.display='none';prog.style.display='none';q.textContent='جاوب بصراحة... ولا حتتكشف 😏';opts.innerHTML='<input id=n placeholder="اسمك منو؟" style="width:100%;padding:14px;font-size:18px;border-radius:12px;border:0;text-align:center;box-sizing:border-box"><button onclick="start()">ابدأ الاعتراف 🔥</button>';function start(){player=document.getElementById('n').value||'يا زول';bar.parentElement.style.display='block';prog.style.display='block';qs.sort(()=>Math.random()-.5);show()}
 function copyRes(){navigator.clipboard.writeText(document.body.innerText+'\n🪑 كرسي الاعتراف');alert('اتنسخت! الصقها في واتساب')}
