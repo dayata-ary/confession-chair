@@ -42,7 +42,7 @@ function result(){
  let name=document.getElementById('nm').value||'زول ساكت عنو';
  let r=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
  let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك'};
- document.body.innerHTML='<h1>انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><button onclick="shareResult()">شارك في واتساب</button><button onclick="location.reload()">العب تاني</button>';
+ document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="location.reload()">العب تاني</button>';
 }
-function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} show();
+function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} let player=prompt('اسمك منو؟')||'يا زول';qs.sort(()=>Math.random()-.5);show();
 </script></body></html>
