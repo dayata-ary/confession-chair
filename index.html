@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كرسي الاعتراف</title>
+<style>
+body{font-family:sans-serif;background:#1a0f1e;color:#fff;text-align:center;padding:20px}
+button{display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;border:0;border-radius:14px;background:#33203d;color:#fff}
+input{width:90%;padding:16px;font-size:20px;border-radius:14px;border:0;text-align:center}
+</style></head>
+<body>
+<h2 id="q"></h2><div id="opts"></div>
+<script>
+let score={وفي:0,مجروح:0,كتوم:0}, i=0;
+let qs=[
+ ['أول مرة حبيت متين؟',['في الأساس، حب بريء','في الثانوي، ووجعني','في الجامعة، حب جد'],['كتوم','مجروح','وفي']],
+ ['حصل أخدت شاكوش؟',['أيوه، ولسه فاكرو','أيوه، وضحكت ومشيت','لا، أنا البدي الشاكوش'],['مجروح','وفي','كتوم']],
+ ['حصل حبيت من طرف واحد؟',['أيوه، سنين وساكت','أيوه، وقلت وارتحت','لا، حبي دايماً متبادل'],['كتوم','وفي','مجروح']],
+ ['حصل شلبو منك حبيبك؟',['أيوه، ودي ما بتتنسي','حاولوا وما قدروا','لا، البيمشي بيخسرني'],['مجروح','وفي','كتوم']],
+ ['أطول علاقة استمرت كم؟',['سنين، ولسه في قلبي','شهور وانتهت بوجع','ما كملت، بخاف أتعلق'],['وفي','مجروح','كتوم']],
+ ['اتزوجت الزول الحبيتو؟',['أيوه، أحلى قرار','لا، الظروف فرقتنا','لسه منتظر وما فقدت الأمل'],['وفي','مجروح','كتوم']],
+ ['انت منبرش؟',['منبرش شديد وبعترف','كنت، وهسي عقلت','أبداً، قلبي تقيل'],['وفي','مجروح','كتوم']]
+];
+function show(){
+ if(i==qs.length){
+  q.textContent='سيد ريدك منو؟';
+  opts.innerHTML='<input id="nm" placeholder="اكتب الاسم هنا"><button onclick="result()">اعترف</button>';
+  return;
+ }
+ q.textContent=qs[i][0]; opts.innerHTML='';
+ qs[i][1].forEach((o,j)=>{
+  let b=document.createElement('button'); b.textContent=o;
+  b.onclick=()=>{score[qs[i][2][j]]++; i++; show();};
+  opts.appendChild(b);
+ });
+}
+function result(){
+ let name=document.getElementById('nm').value||'زول ساكت عنو';
+ let r=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
+ let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك'};
+ document.body.innerHTML='<h1>انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2>';
+}
+show();
+</script></body></html>
