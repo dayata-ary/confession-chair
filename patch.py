@@ -1,5 +1,0 @@
-s=open('index.html').read()
-s=s.replace('<title>كرسي الاعتراف</title>','<title>🪑 كرسي الاعتراف</title><link rel="icon" href="data:image/svg+xml,[STRIPPED]">')
-s=s.replace('<p id="prog"','<h1>🪑 كرسي الاعتراف</h1><p id="prog"')
-open('index.html','w').write(s)
-print('done')
