@@ -4,12 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كرسي الاعتراف</title>
 <style>
-body{font-family:sans-serif;background:#1a0f1e;color:#fff;text-align:center;padding:20px}
-button{display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;border:0;border-radius:14px;background:#33203d;color:#fff}
+body{font-family:sans-serif;background:linear-gradient(180deg,#2b1035,#12071a);min-height:100vh;color:#fff;text-align:center;padding:20px}
+button{display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;border:0;border-radius:14px;background:#4a2560;box-shadow:0 4px 14px #0008;color:#fff}
 input{width:90%;padding:16px;font-size:20px;border-radius:14px;border:0;text-align:center}
 </style></head>
 <body>
-<h2 id="q"></h2><div id="opts"></div>
+<p id="prog" style="color:#e8b4ff"></p><h2 id="q"></h2><div id="opts"></div>
 <script>
 let score={وفي:0,مجروح:0,كتوم:0}, i=0;
 let qs=[
@@ -25,7 +25,7 @@ let qs=[
  ['لو رجع بيك الزمن؟',['برجع لنفس الزول','ببعد من أول وجعة','بقول الكلام السكت عنو'],['وفي','مجروح','كتوم']],
  ['بتسامح الخانك؟',['لا، الخيانة ما بتتنسي','بسامح بس ما برجع','بسامح عشان قلبي يرتاح'],['مجروح','كتوم','وفي']]
 ];
-function show(){
+function show(){prog.textContent=i<qs.length?'السؤال '+(i+1)+' من '+qs.length:'آخر اعتراف';
  if(i==qs.length){
   q.textContent='سيد ريدك منو؟';
   opts.innerHTML='<input id="nm" placeholder="اكتب الاسم هنا"><button onclick="result()">اعترف</button>';
@@ -34,7 +34,7 @@ function show(){
  q.textContent=qs[i][0]; opts.innerHTML='';
  qs[i][1].forEach((o,j)=>{
   let b=document.createElement('button'); b.textContent=o;
-  b.onclick=()=>{score[qs[i][2][j]]++; i++; show();};
+  b.onclick=()=>{score[qs[i][2][j]]++; i++; function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} show();};
   opts.appendChild(b);
  });
 }
@@ -42,7 +42,7 @@ function result(){
  let name=document.getElementById('nm').value||'زول ساكت عنو';
  let r=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
  let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك'};
- document.body.innerHTML='<h1>انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><button onclick="location.reload()">العب تاني</button>';
+ document.body.innerHTML='<h1>انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><button onclick="shareResult()">شارك في واتساب</button><button onclick="location.reload()">العب تاني</button>';
 }
-show();
+function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} show();
 </script></body></html>
