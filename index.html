@@ -9,7 +9,7 @@ button{display:block;width:100%;margin:10px 0;padding:16px;font-size:18px;border
 input{width:90%;padding:16px;font-size:20px;border-radius:14px;border:0;text-align:center}
 </style></head>
 <body>
-<h1>🪑 كرسي الاعتراف</h1><div style="background:#ffffff33;border-radius:99px;height:10px"><div id="bar" style="background:#ffd166;height:10px;border-radius:99px;width:0;transition:.3s"></div></div><p id="prog" style="color:#e8b4ff"></p><h2 id="q"></h2><div id="opts"></div>
+<h1>🪑 كرسي الاعتراف</h1><div style="background:#00000055;border-radius:99px;height:10px"><div id="bar" style="background:#ffd166;height:10px;border-radius:99px;width:5%;transition:.3s"></div></div><p id="prog" style="color:#e8b4ff"></p><h2 id="q"></h2><div id="opts"></div>
 <script>
 let score={وفي:0,مجروح:0,كتوم:0}, i=0;
 let qs=[
@@ -36,7 +36,7 @@ let qs=[
  ['لسه محتفظ بهدية من حبيب قديم؟',['أيوه، ما بقدر أرميها','رميتها يوم الفراق','محتفظ بيها ومخبيها'],['وفي','مجروح','كتوم']],
  ['بتؤمن بالحب من أول نظرة؟',['أيوه، حصلت معاي','لا، الحب بيتبني','بؤمن بس بخاف منو'],['وفي','كتوم','مجروح']]
 ];
-function show(){prog.textContent=i<qs.length?'السؤال '+(i+1)+' من '+qs.length:'آخر اعتراف';
+function show(){bar.style.width=(i/qs.length*100)+'%';prog.textContent=i<qs.length?'السؤال '+(i+1)+' من '+qs.length:'آخر اعتراف';
  if(i==qs.length){
   q.textContent='سيد ريدك منو؟';
   opts.innerHTML='<input id="nm" placeholder="اكتب الاسم هنا"><button onclick="result()">اعترف</button>';
@@ -53,8 +53,9 @@ function result(){
  let name=document.getElementById('nm').value||'زول ساكت عنو';
  let r=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
  let d={وفي:'قلبك بيحب مرة وبيفضل، والوفاء عندك ما كلام',مجروح:'اتوجعت كتير ولسه قلبك بيحاول، وده ما ضعف',كتوم:'بتحب وبتتوجع في صمت، وقليل البيعرف حقيقتك'};
- document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="copyRes()">📋 انسخ النتيجة</button><button onclick="location.reload()">العب تاني</button>';
+ document.body.innerHTML='<h1>'+player+'، انت الـ'+r+'</h1><p>'+d[r]+'</p><h2>وسيد ريدك: '+name+'</h2><p>'+Object.entries(score).map(([k,v])=>k+' '+Math.round(v/qs.length*100)+'%').join(' | ')+'</p><button onclick="shareResult()">شارك في واتساب</button><button onclick="copyRes()">📋 انسخ النتيجة</button><button onclick="location.reload()">العب تاني</button>';confetti();
 }
 function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(document.body.innerText))} let player=prompt('اسمك منو؟')||'يا زول';qs.sort(()=>Math.random()-.5);show();
-function copyRes(){navigator.clipboard.writeText(document.getElementById('res').innerText+'\n🪑 كرسي الاعتراف');alert('اتنسخت! الصقها في واتساب')}
+function copyRes(){navigator.clipboard.writeText(document.body.innerText+'\n🪑 كرسي الاعتراف');alert('اتنسخت! الصقها في واتساب')}
+function confetti(){for(let k=0;k<40;k++){let e=document.createElement('div');e.innerText=['🎉','❤️','🪑','✨'][k%4];e.style.cssText='position:fixed;top:-40px;font-size:28px;left:'+Math.random()*100+'vw;transition:3s';document.body.appendChild(e);setTimeout(()=>e.style.top='110vh',50)}}
 </script></body></html>
